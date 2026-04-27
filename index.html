@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Multi-step subscription form — choose your plan, add-ons, and confirm your order.">
+
+  <link rel="icon" type="image/png" sizes="32x32" href="./assets/images/favicon-32x32.png">
+  <link rel="stylesheet" href="./style.css">
+
+  <title>Multi-step form</title>
+</head>
+<body>
+
+  <main class="form-card" role="main">
+
+    <!-- ========================
+         SIDEBAR / STEP NAV
+         ======================== -->
+    <aside class="sidebar" aria-label="Form progress">
+      <div class="step-nav" aria-current="step" id="nav-1">
+        <div class="step-circle active" aria-label="Step 1 - Your Info">1</div>
+        <div class="step-info">
+          <span class="step-label">Step 1</span>
+          <span class="step-title">Your Info</span>
+        </div>
+      </div>
+      <div class="step-nav" id="nav-2">
+        <div class="step-circle" aria-label="Step 2 - Select Plan">2</div>
+        <div class="step-info">
+          <span class="step-label">Step 2</span>
+          <span class="step-title">Select Plan</span>
+        </div>
+      </div>
+      <div class="step-nav" id="nav-3">
+        <div class="step-circle" aria-label="Step 3 - Add-ons">3</div>
+        <div class="step-info">
+          <span class="step-label">Step 3</span>
+          <span class="step-title">Add-ons</span>
+        </div>
+      </div>
+      <div class="step-nav" id="nav-4">
+        <div class="step-circle" aria-label="Step 4 - Summary">4</div>
+        <div class="step-info">
+          <span class="step-label">Step 4</span>
+          <span class="step-title">Summary</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- ========================
+         MAIN CONTENT
+         ======================== -->
+    <div class="main-content">
+
+      <!-- ==================
+           STEP 1 — PERSONAL INFO
+           ================== -->
+      <section class="step active" id="step-1" aria-labelledby="step1-heading">
+        <h1 class="step-heading" id="step1-heading">Personal info</h1>
+        <p class="step-subheading">Please provide your name, email address, and phone number.</p>
+
+        <div class="field-group">
+          <div class="field-header">
+            <label class="field-label" for="name">Name</label>
+            <span class="field-error" id="name-error" role="alert">This field is required</span>
+          </div>
+          <input
+            class="field-input"
+            type="text"
+            id="name"
+            name="name"
+            placeholder="e.g. Stephen King"
+            autocomplete="name"
+            aria-required="true"
+            aria-describedby="name-error"
+          >
+        </div>
+
+        <div class="field-group">
+          <div class="field-header">
+            <label class="field-label" for="email">Email Address</label>
+            <span class="field-error" id="email-error" role="alert">Please enter a valid email</span>
+          </div>
+          <input
+            class="field-input"
+            type="email"
+            id="email"
+            name="email"
+            placeholder="e.g. stephenking@lorem.com"
+            autocomplete="email"
+            aria-required="true"
+            aria-describedby="email-error"
+          >
+        </div>
+
+        <div class="field-group">
+          <div class="field-header">
+            <label class="field-label" for="phone">Phone Number</label>
+            <span class="field-error" id="phone-error" role="alert">This field is required</span>
+          </div>
+          <input
+            class="field-input"
+            type="tel"
+            id="phone"
+            name="phone"
+            placeholder="e.g. +1 234 567 890"
+            autocomplete="tel"
+            aria-required="true"
+            aria-describedby="phone-error"
+          >
+        </div>
+
+        <div class="nav-buttons">
+          <button class="btn-back hidden" id="back-1" aria-hidden="true">Go Back</button>
+          <button class="btn-next" id="next-1">Next Step</button>
+        </div>
+      </section>
+
+      <!-- ==================
+           STEP 2 — SELECT PLAN
+           ================== -->
+      <section class="step" id="step-2" aria-labelledby="step2-heading">
+        <h2 class="step-heading" id="step2-heading">Select your plan</h2>
+        <p class="step-subheading">You have the option of monthly or yearly billing.</p>
+
+        <div class="plan-grid" role="radiogroup" aria-label="Choose a plan">
+
+          <div class="plan-card selected" id="plan-arcade" role="radio" aria-checked="true" tabindex="0" data-plan="arcade" data-monthly="9" data-yearly="90">
+            <img class="plan-icon" src="./assets/images/icon-arcade.svg" alt="Arcade icon">
+            <div class="plan-details">
+              <p class="plan-name">Arcade</p>
+              <p class="plan-price" id="price-arcade">$9/mo</p>
+              <p class="plan-yearly-free">2 months free</p>
+            </div>
+          </div>
+
+          <div class="plan-card" id="plan-advanced" role="radio" aria-checked="false" tabindex="0" data-plan="advanced" data-monthly="12" data-yearly="120">
+            <img class="plan-icon" src="./assets/images/icon-advanced.svg" alt="Advanced icon">
+            <div class="plan-details">
+              <p class="plan-name">Advanced</p>
+              <p class="plan-price" id="price-advanced">$12/mo</p>
+              <p class="plan-yearly-free">2 months free</p>
+            </div>
+          </div>
+
+          <div class="plan-card" id="plan-pro" role="radio" aria-checked="false" tabindex="0" data-plan="pro" data-monthly="15" data-yearly="150">
+            <img class="plan-icon" src="./assets/images/icon-pro.svg" alt="Pro icon">
+            <div class="plan-details">
+              <p class="plan-name">Pro</p>
+              <p class="plan-price" id="price-pro">$15/mo</p>
+              <p class="plan-yearly-free">2 months free</p>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Billing toggle -->
+        <div class="billing-toggle-row">
+          <span class="billing-label active" id="label-monthly">Monthly</span>
+          <label class="toggle-switch" for="billing-toggle" aria-label="Toggle yearly billing">
+            <input type="checkbox" id="billing-toggle">
+            <span class="toggle-slider"></span>
+          </label>
+          <span class="billing-label" id="label-yearly">Yearly</span>
+        </div>
+
+        <div class="nav-buttons">
+          <button class="btn-back" id="back-2">Go Back</button>
+          <button class="btn-next" id="next-2">Next Step</button>
+        </div>
+      </section>
+
+      <!-- ==================
+           STEP 3 — ADD-ONS
+           ================== -->
+      <section class="step" id="step-3" aria-labelledby="step3-heading">
+        <h2 class="step-heading" id="step3-heading">Pick add-ons</h2>
+        <p class="step-subheading">Add-ons help enhance your gaming experience.</p>
+
+        <div class="addon-list" role="group" aria-label="Optional add-ons">
+
+          <div class="addon-item checked" id="addon-online" role="checkbox" aria-checked="true" tabindex="0" data-addon="online" data-monthly="1" data-yearly="10">
+            <div class="addon-checkbox" aria-hidden="true">
+              <img src="./assets/images/icon-checkmark.svg" alt="">
+            </div>
+            <div class="addon-info">
+              <p class="addon-name">Online service</p>
+              <p class="addon-desc">Access to multiplayer games</p>
+            </div>
+            <span class="addon-price" id="addon-price-online">+$1/mo</span>
+          </div>
+
+          <div class="addon-item checked" id="addon-storage" role="checkbox" aria-checked="true" tabindex="0" data-addon="storage" data-monthly="2" data-yearly="20">
+            <div class="addon-checkbox" aria-hidden="true">
+              <img src="./assets/images/icon-checkmark.svg" alt="">
+            </div>
+            <div class="addon-info">
+              <p class="addon-name">Larger storage</p>
+              <p class="addon-desc">Extra 1TB of cloud save</p>
+            </div>
+            <span class="addon-price" id="addon-price-storage">+$2/mo</span>
+          </div>
+
+          <div class="addon-item" id="addon-profile" role="checkbox" aria-checked="false" tabindex="0" data-addon="profile" data-monthly="2" data-yearly="20">
+            <div class="addon-checkbox" aria-hidden="true">
+              <img src="./assets/images/icon-checkmark.svg" alt="">
+            </div>
+            <div class="addon-info">
+              <p class="addon-name">Customizable profile</p>
+              <p class="addon-desc">Custom theme on your profile</p>
+            </div>
+            <span class="addon-price" id="addon-price-profile">+$2/mo</span>
+          </div>
+
+        </div>
+
+        <div class="nav-buttons">
+          <button class="btn-back" id="back-3">Go Back</button>
+          <button class="btn-next" id="next-3">Next Step</button>
+        </div>
+      </section>
+
+      <!-- ==================
+           STEP 4 — SUMMARY
+           ================== -->
+      <section class="step" id="step-4" aria-labelledby="step4-heading">
+        <h2 class="step-heading" id="step4-heading">Finishing up</h2>
+        <p class="step-subheading">Double-check everything looks OK before confirming.</p>
+
+        <div class="summary-box">
+          <div class="summary-plan-row">
+            <div>
+              <p class="summary-plan-name" id="summary-plan-name">Arcade (Monthly)</p>
+              <button class="summary-change-link" id="change-plan" aria-label="Go back to change plan">Change</button>
+            </div>
+            <p class="summary-plan-price" id="summary-plan-price">$9/mo</p>
+          </div>
+          <div class="summary-addons" id="summary-addons">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+
+        <div class="summary-total-row">
+          <p class="summary-total-label" id="total-period-label">Total (per month)</p>
+          <p class="summary-total-amount" id="summary-total">+$12/mo</p>
+        </div>
+
+        <div class="nav-buttons">
+          <button class="btn-back" id="back-4">Go Back</button>
+          <button class="btn-next btn-confirm" id="confirm-btn">Confirm</button>
+        </div>
+      </section>
+
+      <!-- ==================
+           STEP 5 — THANK YOU
+           ================== -->
+      <section class="step" id="step-5" aria-labelledby="step5-heading">
+        <div class="thankyou-step">
+          <img src="./assets/images/icon-thank-you.svg" alt="Thank you icon — order confirmed">
+          <h2 id="step5-heading">Thank you!</h2>
+          <p>
+            Thanks for confirming your subscription! We hope you have fun
+            using our platform. If you ever need support, please feel free
+            to email us at support@loremgaming.com.
+          </p>
+        </div>
+      </section>
+
+    </div><!-- /.main-content -->
+  </main>
+
+  <footer class="attribution">
+    Challenge by <a href="https://www.frontendmentor.io?ref=challenge" target="_blank" rel="noopener noreferrer">Frontend Mentor</a>.
+    Coded by <a href="https://github.com/Sk-Sakirul" target="_blank" rel="noopener noreferrer">Sakirul</a>.
+  </footer>
+
+  <script src="./script.js"></script>
+</body>
+</html>
